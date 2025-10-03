@@ -1,12 +1,12 @@
 import random as rng
 import inflect
-shellsRng = int
+shellsRng = 0
 shellsInMag = []
-shellsLive = int
-shellsBlank = int
-shellsInChamber = int
-playerLives = int
-bossLives = int
+shellsLive = 0
+shellsBlank = 0
+shellsInChamber = 0
+playerLives = 0
+bossLives = 0
 def singular(word):
   inflect.engine().singular_noun(word)
   return word
@@ -87,7 +87,7 @@ def round():
     shellsBlankNoun = plural(shellsBlankNoun)
   print(f"There are {shellsLive} live {shellsLiveNoun}, and {shellsBlank} blank {shellsBlankNoun}.")
   print(shellsInMag)
-  print(singular(shellsBlankNoun))
+  print()
   while True:  
     playerChoice = input("Who do you want to shoot? Myself/Boss > ").lower().strip()[0]
     if playerChoice == "m": 
