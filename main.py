@@ -77,11 +77,11 @@ def round():
   shellsLiveNoun = "shells"
   shellsBlankNoun = "shells"
   shellsLoad()
-  if shellsLive = 1:
+  if shellsLive == 1:
     shellsLiveNoun = singular(shellsLiveNoun)
   else: 
     shellsLiveNoun = plural(shellsLiveNoun)
-  if shellsBlank = 1:
+  if shellsBlank == 1:
     shellsBlankNoun = singular(shellsLiveNoun)
   else:
     shellsBlankNoun = plural(shellsBlankNoun)
