@@ -1,5 +1,5 @@
 import random as rng
-import inflect
+import os
 shellsRng = 0
 shellsInMag = []
 shellsLive = 0
@@ -7,12 +7,7 @@ shellsBlank = 0
 shellsInChamber = 0
 playerLives = 0
 bossLives = 0
-def singular(word):
-  inflect.engine().singular_noun(word)
-  return word
-def plural(word):
-  inflect.engine().plural_noun(word)
-  return word
+turn = "player"
 def shellsLoad(shellsMin = 3, shellsMax = 8):
   shellsMin -= 2
   shellsMax -= 2
@@ -41,11 +36,15 @@ def shoot(target = None, shooter = None):
     if shellsInChamber == 0:
       print(f"You live. You have {playerLives} lives remaining.")
       shellsInMag.remove(0)
+      if not shellsInMag:
+        return
       shellsInChamber = rng.choice(shellsInMag)
     elif shellsInChamber == 1:
       playerLives -= 1
       print(f"BANG! You got shot. You have {playerLives} lives remaining.")
       shellsInMag.remove(1)
+      if not shellsInMag:
+        return
       shellsInChamber = rng.choice(shellsInMag)
       if playerLives == 0:
         print("You have died.")
@@ -58,16 +57,22 @@ def shoot(target = None, shooter = None):
     if shellsInChamber == 0:
       print(f"The boss lives. The boss has {bossLives} lives remaining.")
       shellsInMag.remove(0)
+      if not shellsInMag:
+        return
       shellsInChamber = rng.choice(shellsInMag)
     elif shellsInChamber == 1:
       bossLives -= 1
       print(f"BANG! The boss got shot. The boss has {bossLives} lives remaining.")
       shellsInMag.remove(1)
+      if not shellsInMag:
+        return
       shellsInChamber = rng.choice(shellsInMag)
       if bossLives == 0:
         print("The boss has died.")
         exit()
 def round():
+  os.system("clear")
+  turn = "player"
   global playerLives
   global bossLives
   global shellsLive
@@ -78,25 +83,34 @@ def round():
   shellsBlankNoun = "shells"
   shellsLoad()
   if shellsLive == 1:
-    shellsLiveNoun = singular(shellsLiveNoun)
+    shellsLiveNoun = "shell"
   else: 
-    shellsLiveNoun = plural(shellsLiveNoun)
+    shellsLiveNoun = "shells"
   if shellsBlank == 1:
-    shellsBlankNoun = singular(shellsLiveNoun)
+    shellsBlankNoun = "shell"
   else:
-    shellsBlankNoun = plural(shellsBlankNoun)
-  print(f"There are {shellsLive} live {shellsLiveNoun}, and {shellsBlank} blank {shellsBlankNoun}.")
+    shellsBlankNoun = "shells"
+  print(f"{shellsLive} live {shellsLiveNoun}, and {shellsBlank} blank {shellsBlankNoun}.")
   print(shellsInMag)
   print()
   while True:  
-    playerChoice = input("Who do you want to shoot? Myself/Boss > ").lower().strip()[0]
-    if playerChoice == "m": 
-      shoot("player", "player")
-    elif playerChoice == "b":
-      shoot("boss", "player")
-    bossChoice = rng.randint(0,1)
-    if bossChoice == 0:
-      shoot("boss", "boss")
-    if bossChoice == 1:
-      shoot("player", "boss")
-round()
+    if turn == "player":
+      playerChoice = input("Who do you want to shoot? Myself/Boss > ").lower().strip()[0]
+      if playerChoice == "m": 
+        shoot("player", "player")
+      elif playerChoice == "b":
+        shoot("boss", "player")
+        turn = "boss"
+      if not shellsInMag:
+        break
+    if turn == "boss":
+      bossChoice = rng.randint(0,1)
+      if bossChoice == 0:
+        shoot("boss", "boss")
+      if bossChoice == 1:
+        shoot("player", "boss")
+        turn = "player"
+      if not shellsInMag:
+        break
+while True:
+  round()
