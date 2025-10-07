@@ -33,7 +33,7 @@ run = ["sh", "-c", "python3 main.py"]
 expertMode = true
 
 [workflows]
-runButton = "Project"
+runButton = "run the stuff"
 
 [[workflows.workflow]]
 name = "Project"
@@ -54,3 +54,12 @@ args = "python main.py"
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow]]
+name = "run the stuff"
+mode = "sequential"
+author = 5895860
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
